@@ -1,0 +1,1474 @@
+{
+  "info": {
+    "_postman_id": "3bf94b1a-1b1a-46dd-acef-6bb48596d072",
+    "name": "UNLa-SG-PPP-TFI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "44120300",
+    "_collection_link": "https://go.postman.co/collection/44120300-3bf94b1a-1b1a-46dd-acef-6bb48596d072?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "auth/register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstName\": \"Eugenia\",\r\n  \"lastName\": \"lopez\",\r\n  \"email\": \"test@test3.com\",\r\n  \"password\": \"123456\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/auth/register-student",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "auth", "register-student"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "auth/login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();\r",
+                  "\r",
+                  "if (pm.response.code === 201 || pm.response.code === 200) {\r",
+                  "    pm.globals.set(\"auth_token\", res.token);\r",
+                  "    console.log(\"Token guardado globalmente con éxito\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"admin@test.com\",\r\n    \"password\":\"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "auth", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "auth/forgot-password",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"test@test9.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/auth/forgot-password",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "auth", "forgot-password"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "auth/reset-password/:token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"newPassword\": \"12345678\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/auth/reset-password/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiZW1haWwiOiJsb3AubWFyaWFldWdlbmlhQGdtYWlsLmNvbSIsImFjdGlvbiI6InJlc2V0LXBhc3N3b3JkIiwiaWF0IjoxNzg5NzQyMDU2LCJleHAiOjE3ODk3NDI5NTZ9.vfLfv3AhwNbmJl3TYs-JXPRgVVKAZO-GmTI1H0uX-l8",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "auth",
+                "reset-password",
+                "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MiwiZW1haWwiOiJsb3AubWFyaWFldWdlbmlhQGdtYWlsLmNvbSIsImFjdGlvbiI6InJlc2V0LXBhc3N3b3JkIiwiaWF0IjoxNzg5NzQyMDU2LCJleHAiOjE3ODk3NDI5NTZ9.vfLfv3AhwNbmJl3TYs-JXPRgVVKAZO-GmTI1H0uX-l8"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "register-professor",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3RAdGVzdC5jb20iLCJyb2xlIjoic3R1ZGVudCIsImlhdCI6MTc2MDQ1MTAzNiwiZXhwIjoxNzYwNDU0NjM2fQ.7Tx6WMDbgtXZRoNKt_gt-WyhxZLt5FsJs5mhu1E6-VQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstName\": \"Dante\",\r\n  \"lastName\": \"Abalos\",\r\n  \"dni\": \"12348765\",\r\n  \"email\": \"dante@test.com\",\r\n  \"password\": \"123456\",\r\n  \"specialization\": \"Matemática\",\r\n  \"isTutor\": true\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/users/register-professor",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "users", "register-professor"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "register-admin",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstName\": \"Maria E.\",\r\n  \"lastName\": \"Lopez\",\r\n  \"dni\": \"12228883\",\r\n  \"email\": \"e@test.com\",\r\n  \"password\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/users/register-admin",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "users", "register-admin"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "users/:id/change-password",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"currentPassword\": \"1234567\",\r\n    \"newPassword\": \"12345678\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/users/2/change-password",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "users",
+                "2",
+                "change-password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "users/:id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwiZW1haWwiOiJ0ZXN0QHRlc3Q0LmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc2MDQ1NDcxMiwiZXhwIjoxNzYwNDU4MzEyfQ.jiGJxHrAdLPi9nEuYQOCEHMelw-R5sJ_J_sYr7SnOnE",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"firstName\": \"Dante\",\r\n  \"lastName\": \"Lopez\",\r\n  \"specialization\": \"POO\",\r\n  \"isTutor\": false\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/users/7",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "users", "7"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "users/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/users/8",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "users", "8"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "users/:id/status",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"isActive\": false\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/users/8/status",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "users", "8", "status"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Project",
+      "item": [
+        {
+          "name": "project",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwiZW1haWwiOiJqdWFuLnBlcmV6QHVuaXZlcnNpZGFkLmNvbSIsInJvbGUiOiJwcm9mZXNzb3IiLCJpYXQiOjE3NjE4NjAwODgsImV4cCI6MTc2MTg2MzY4OH0.xDkoyKxER8dM2uvqt5WFG8k9KzTgLqiJlLJpCgliUiI",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"description\": \"Gestion de PPP y TFI\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "project"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidHV0b3JAdHV0b3IuY29tIiwicm9sZSI6InByb2Zlc3NvciIsImlhdCI6MTc2MTk1OTU2NiwiZXhwIjoxNzYxOTYzMTY2fQ.ic2aLjC9X75PO-Jm3pv81HpeRTxMmfWBgBY127d2tJE",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "project"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project/:id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTEsImVtYWlsIjoiZXZhbHVhZG9yQGV2YWx1YWRvci5jb20iLCJyb2xlIjoicHJvZmVzc29yIiwiaWF0IjoxNzYyMDE2MDE4LCJleHAiOjE3NjIwMTk2MTh9.5W_8S7HMI3bRpF--sHdrneFOEOIjSS0HHpfgZwMYNMU",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "project", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project/:id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTEsImVtYWlsIjoiZXZhbHVhZG9yQGV2YWx1YWRvci5jb20iLCJyb2xlIjoicHJvZmVzc29yIiwiaWF0IjoxNzYxOTYwMzU2LCJleHAiOjE3NjE5NjM5NTZ9.thL8DIx6U3Uxv8xAYxt9Ed_RlAls9ziG_S6Z1QZB5RE",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"description\":\"Robotica\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "project", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project/:id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidHV0b3JAdHV0b3IuY29tIiwicm9sZSI6InByb2Zlc3NvciIsImlhdCI6MTc2MTk1OTU2NiwiZXhwIjoxNzYxOTYzMTY2fQ.ic2aLjC9X75PO-Jm3pv81HpeRTxMmfWBgBY127d2tJE",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "project", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project/:id/cancel",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project/1/cancel",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "project", "1", "cancel"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project/:id/finalize",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project/1/finalize",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "project", "1", "finalize"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project/pending-requests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project/pending-requests",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "project", "pending-requests"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project/:id/join-student",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZW1haWwiOiJ0ZXN0QHRlc3QuY29tIiwicm9sZSI6InN0dWRlbnQiLCJpYXQiOjE3NjIwMTQwMjMsImV4cCI6MTc2MjAxNzYyM30.6FFj_Hlzyub2LBP-cHEp8SYnKRdyygDfFSS_vWI6axk",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project/1/join-student",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "project",
+                "1",
+                "join-student"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project/:id/join-professor",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAsImVtYWlsIjoidHV0b3JAdHV0b3IuY29tIiwicm9sZSI6InByb2Zlc3NvciIsImlhdCI6MTc2MjAxNTU3MCwiZXhwIjoxNzYyMDE5MTcwfQ.U3U71rNiqdfHWgNzkKxAru9s1YHePhhGLBoFflUY7M8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project/1/join-professor",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "project",
+                "1",
+                "join-professor"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project/:id/approve-professor/:professorRequestId",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTEsImVtYWlsIjoiZXZhbHVhZG9yQGV2YWx1YWRvci5jb20iLCJyb2xlIjoicHJvZmVzc29yIiwiaWF0IjoxNzYyMjA4NjM2LCJleHAiOjE3NjIyMTIyMzZ9.XIjbRkJEiuuI7-q5E6YEGKjql1AwEnIO8LHFcLi9lI4",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project/1/approve-professor/2",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "project",
+                "1",
+                "approve-professor",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project/:id/approve-student/:studentRequestId",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTEsImVtYWlsIjoiZXZhbHVhZG9yQGV2YWx1YWRvci5jb20iLCJyb2xlIjoicHJvZmVzc29yIiwiaWF0IjoxNzYyMjA4NjM2LCJleHAiOjE3NjIyMTIyMzZ9.XIjbRkJEiuuI7-q5E6YEGKjql1AwEnIO8LHFcLi9lI4",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project/1/approve-student/2",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "project",
+                "1",
+                "approve-student",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project/:id/reject-student/:studentRequestId",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTEsImVtYWlsIjoiZXZhbHVhZG9yQGV2YWx1YWRvci5jb20iLCJyb2xlIjoicHJvZmVzc29yIiwiaWF0IjoxNzYyMjA4NjM2LCJleHAiOjE3NjIyMTIyMzZ9.XIjbRkJEiuuI7-q5E6YEGKjql1AwEnIO8LHFcLi9lI4",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project/1/reject-student/2",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "project",
+                "1",
+                "reject-student",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project/:id/reject-professor/:professorRequestId",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTEsImVtYWlsIjoiZXZhbHVhZG9yQGV2YWx1YWRvci5jb20iLCJyb2xlIjoicHJvZmVzc29yIiwiaWF0IjoxNzYyMjA4NjM2LCJleHAiOjE3NjIyMTIyMzZ9.XIjbRkJEiuuI7-q5E6YEGKjql1AwEnIO8LHFcLi9lI4",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project/1/reject-professor/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "project",
+                "1",
+                "reject-professor",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project/my-requests",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTEsImVtYWlsIjoiZXZhbHVhZG9yQGV2YWx1YWRvci5jb20iLCJyb2xlIjoicHJvZmVzc29yIiwiaWF0IjoxNzYyMzg1MDA4LCJleHAiOjE3NjIzODg2MDh9.WiTMnHAFENoXOw4HVBjcJ97JrkF0BgNsgC3Xt1QNKi8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project/my-requests",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "project", "my-requests"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project/my-projects",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTEsImVtYWlsIjoiZXZhbHVhZG9yQGV2YWx1YWRvci5jb20iLCJyb2xlIjoicHJvZmVzc29yIiwiaWF0IjoxNzYyMzg3OTUxLCJleHAiOjE3NjIzOTE1NTF9.RPbBzyv1jfZBWIRfz1sRgT8Gqop2GU3cxNRWYT2Bcgk",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project/my-projects",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "project", "my-projects"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project/types",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project/types",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "project", "types"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project/overview",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project/overview",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "project", "overview"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project/:id-project/remove-student/:id-student",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project/4/remove-student/17",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "project",
+                "4",
+                "remove-student",
+                "17"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "project/:id-project/remove-professor/:id-professor",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/project/4/remove-professor/10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "project",
+                "4",
+                "remove-professor",
+                "10"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Student-Work",
+      "item": [
+        {
+          "name": "student-work/project/:id",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"documentUrl\": \"https://docs.google.com/document/d/.....\",\r\n    \"driveFolderUrl\": \"https://drive.google.com/drive/folders/........\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/student-work/project/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "student-work",
+                "project",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "student-work/:id",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"documentUrl\" : \"https://docs.google.com/document/d/......\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/student-work/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "student-work", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "student-work/project/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/student-work/project/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "student-work",
+                "project",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "student-work/:id/notify-advances",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/student-work/1/notify-advances",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "student-work",
+                "1",
+                "notify-advances"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "student-work/:id/mark-observed",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/student-work/1/mark-observed",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "student-work",
+                "1",
+                "mark-observed"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "student-work/:id/request-tutoring",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/student-work/1/request-tutoring",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "student-work",
+                "1",
+                "request-tutoring"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "student-work/:id/mark-tutored",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/student-work/1/mark-tutored",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "student-work",
+                "1",
+                "mark-tutored"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "student-work/:id/qualify",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"qualification\": 8\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/student-work/1/qualify",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "student-work",
+                "1",
+                "qualify"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "student-work/qualifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/student-work/qualifications",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "student-work",
+                "qualifications"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Ppp",
+      "item": [
+        {
+          "name": "proposals",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Clúster Bare-Metal de Cómputo\",\r\n  \"description\": \"Vamos a construir desde cero un Clúster de Cómputo Bare-Metal utilizando infraestructura recuperada de la universidad. El objetivo es montar un laboratorio de prácticas cloud-native real. Además, vamos a armar una Muestra de Hardware Histórico interactiva.\\n\\n¿Qué tecnologías vamos a usar?\\n- Linux, booteo por red (PXE) y arquitectura de servidores.\\n- Orquestación de contenedores con Kubernetes (K3s) y gestión con Portainer.\\n- Almacenamiento definido por software (ZFS, RAID6).\\n- Redes avanzadas (Calico, MetalLB, Switches, Routers).\\n- Desarrollo Web (para el escaneo de QR y sitio de la muestra histórica).\\n\\n¿Qué perfiles buscamos?\\nNo hace falta que seas un experto, ¡la idea es aprender haciendo! Buscamos gente con ganas de meter mano en:\\n- Infraestructura y Redes: Armado de los nodos, configuración de switches y ruteo.\\n- DevOps y SysAdmin: Configuración de Linux, despliegue de Kubernetes y almacenamiento centralizado.\\n- Desarrollo Web: Creación de la plataforma de consulta digital (vía QR) para el hardware histórico.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp/proposals",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "ppp", "proposals"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ppp/proposals/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp/proposals/2",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "ppp", "proposals", "2"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ppp/proposals/:id",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp/proposals/2",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "ppp", "proposals", "2"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "proposals/:id/status",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"isOpen\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp/proposals/1/status",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "ppp",
+                "proposals",
+                "1",
+                "status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "proposals",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "proposals/:id/apply",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"previousKnowledge\": \"Tengo conocimientos básicos de Linux y redes. Cursé Sistemas Operativos y me interesa la parte de DevOps.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp/proposals/1/apply",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "ppp",
+                "proposals",
+                "1",
+                "apply"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "proposals/:id",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "proposals/:id/students/:id/accept",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp/proposals/1/students/2/accept",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "ppp",
+                "proposals",
+                "1",
+                "students",
+                "2",
+                "accept"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "proposals/:id/students/:id/reject",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp/proposals/1/students/2/reject",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "ppp",
+                "proposals",
+                "1",
+                "students",
+                "2",
+                "reject"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ppp/external",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp/external",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "ppp", "external"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ppp/general-drive",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp/general-drive",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "ppp", "general-drive"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ppp/general-drive",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"generalDriveUrl\": \"https://drive.google.com/drive/u/1/folders/....\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp/general-drive",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "ppp", "general-drive"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ppp",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "ppp"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ppp/my-applications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp/my-applications",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "ppp", "my-applications"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ppp/:id",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "ppp/:id/notify-sent",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "uuid": "7726abb0-72d4-49e4-984c-b40c3a3b78d0",
+                  "value": null
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp/11/notify-sent",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "ppp", "11", "notify-sent"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ppp/:id/observe",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp/1/observe",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "ppp", "1", "observe"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ppp/:id/abandon",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp/2/abandon",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "ppp", "2", "abandon"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ppp/:id/approve",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp/1/approve",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "ppp", "1", "approve"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ppp/:id/disapprove",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp/6/disapprove",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "ppp", "6", "disapprove"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ppp/:id/siu-load",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp/1/siu-load",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "ppp", "1", "siu-load"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ppp/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/ppp/7",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "sg-ppp-tfi", "v1", "ppp", "7"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{auth_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [""]
+      }
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import {
   ConflictException,
   ForbiddenException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
@@ -23,6 +24,8 @@ import { Ppp } from 'src/ppp/entities/ppp.entity';
 import { StudentWork } from 'src/student-work/entities/student-work.entity';
 @Injectable()
 export class UsersService {
+  private readonly logger = new Logger(UsersService.name);
+
   constructor(
     @InjectRepository(User)
     private usersRepository: Repository<User>,
@@ -531,5 +534,45 @@ export class UsersService {
     await this.usersRepository.save(user);
 
     return { message: 'Contraseña actualizada con éxito' };
+  }
+
+  async resetPasswordToDefault(id: number, requester: JwtPayload) {
+    if (id === requester.id) {
+      throw new BadRequestException(
+        'No puedes restablecer tu propia contraseña desde esta opción',
+      );
+    }
+
+    const user = await this.usersRepository.findOne({ where: { id } });
+    if (!user) {
+      throw new NotFoundException('Usuario no encontrado');
+    }
+
+    if (user.role === Role.SUPERADMIN) {
+      throw new ForbiddenException(
+        'No está permitido restablecer la contraseña de un SuperAdmin',
+      );
+    }
+
+    if (user.role === Role.ADMIN && requester.role !== Role.SUPERADMIN) {
+      throw new ForbiddenException(
+        'No tienes permiso para restablecer la contraseña de un Administrador',
+      );
+    }
+
+    const defaultPassword = process.env.DEFAULT_RESET_PASSWORD;
+    const hashedPassword = await bcrypt.hash(defaultPassword, 12);
+
+    user.password = hashedPassword;
+    await this.usersRepository.save(user);
+
+    const timestamp = new Date().toISOString();
+    this.logger.log(
+      `[PASSWORD_RESET] Admin ID=${requester.id} (${requester.email}, rol=${requester.role}) restableció la contraseña de User ID=${user.id} (${user.email}) el ${timestamp}`,
+    );
+
+    return {
+      message: 'Contraseña restablecida a la clave por defecto con éxito',
+    };
   }
 }

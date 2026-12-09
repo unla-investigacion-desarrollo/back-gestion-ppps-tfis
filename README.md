@@ -88,6 +88,7 @@ MYSQL_PORT=3307
 # Authentication
 JWT_SECRET=<tu_secreto_jwt>
 JWT_EXPIRES_IN=1h
+DEFAULT_RESET_PASSWORD=<password_por_defecto_reset>
 
 # Mail Service
 MAIL_HOST=smtp.gmail.com

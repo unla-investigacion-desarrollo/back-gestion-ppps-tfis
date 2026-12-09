@@ -106,6 +106,16 @@ export class UsersController {
     );
   }
 
+  @Patch(':id/reset-password')
+  @Roles(Role.ADMIN)
+  @UseGuards(AuthGuard, RolesGuard)
+  resetPasswordToDefault(
+    @Param('id') id: string,
+    @Request() req: Request & { user: JwtPayload },
+  ) {
+    return this.usersService.resetPasswordToDefault(+id, req.user);
+  }
+
   @Patch(':id')
   @Roles(Role.ADMIN, Role.STUDENT, Role.PROFESSOR)
   @UseGuards(AuthGuard, RolesGuard)

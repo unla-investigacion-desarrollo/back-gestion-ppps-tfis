@@ -303,6 +303,28 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "users/:id/reset-password",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/sg-ppp-tfi/v1/users/5/reset-password",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": [
+                "api",
+                "sg-ppp-tfi",
+                "v1",
+                "users",
+                "5",
+                "reset-password"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -1439,6 +1461,14 @@
           "response": []
         }
       ]
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
     }
   ],
   "auth": {

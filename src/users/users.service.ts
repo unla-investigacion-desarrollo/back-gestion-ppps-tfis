@@ -124,6 +124,7 @@ export class UsersService {
         password: true,
         role: true,
         isActive: true,
+        mustChangePassword: true,
       },
     });
   }
@@ -509,6 +510,7 @@ export class UsersService {
       select: {
         id: true,
         password: true,
+        mustChangePassword: true,
       },
     });
 
@@ -531,6 +533,7 @@ export class UsersService {
     );
 
     user.password = hashedNewPassword;
+    user.mustChangePassword = false;
     await this.usersRepository.save(user);
 
     return { message: 'Contraseña actualizada con éxito' };
@@ -564,6 +567,7 @@ export class UsersService {
     const hashedPassword = await bcrypt.hash(defaultPassword, 12);
 
     user.password = hashedPassword;
+    user.mustChangePassword = true;
     await this.usersRepository.save(user);
 
     const timestamp = new Date().toISOString();

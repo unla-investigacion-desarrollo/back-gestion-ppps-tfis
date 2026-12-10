@@ -146,6 +146,7 @@ export class AuthService {
       id: user.id,
       email: user.email,
       role: user.role,
+      mustChangePassword: user.mustChangePassword,
     };
 
     const token = await this.jwtService.signAsync(payload);
@@ -153,6 +154,7 @@ export class AuthService {
     return {
       token,
       email,
+      mustChangePassword: user.mustChangePassword,
     };
   }
 }

@@ -35,4 +35,7 @@ export class User {
 
   @Column({ type: 'enum', enum: Role, default: Role.STUDENT })
   role: Role;
+
+  @Column({ default: false })
+  mustChangePassword: boolean;
 }

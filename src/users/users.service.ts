@@ -573,6 +573,7 @@ export class UsersService {
 
     return {
       message: 'Contraseña restablecida a la clave por defecto con éxito',
+      defaultPassword: defaultPassword,
     };
   }
 }
